@@ -3,16 +3,14 @@
 
 Method (one recipe, deterministic, no stored places):
 1. Candidate stations = every peak plus the densest population cells
-   kept at least ~1.2 km apart.
-2. Candidate links = Delaunay neighbours plus short k-nearest links.
-3. Start from a spanning tree whose link cost is discounted by the
-   population living within 1 km of the link, so the tree bends
-   through crowded streets instead of cutting across empty ground.
-4. Local search on an explicit objective: track km, plus penalties
-   for people left far from track, for peak-to-peak detour, and for
-   bridge track whose break would strand a peak. Links are added
-   and removed greedily while the objective improves and every peak
-   stays connected.
+   kept at least ~1.4 km apart (at most 180 extra).
+2. Candidate links = a short-link mesh (Delaunay plus k-nearest,
+   at most 5 km), bridged between components so no peak is stranded.
+3. Start from a spanning tree, then greedily add and prune links
+   against an exact objective: track kilometres, plus penalties for
+   people left over 1 km from track, for peak-to-peak detour above
+   target, and for bridge track whose break would strand a peak.
+   Every peak stays connected throughout.
 """
 import json
 import math
